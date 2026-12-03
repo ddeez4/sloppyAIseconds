@@ -1,0 +1,1552 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>A Glorious History: Dr. Pepper</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Playfair Display for vintage apothecary headlines & Inter for clean readability -->
+   <link rel="icon" href="preppypepper.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            pepper: {
+              maroon: '#5E0B15',
+              burgundy: '#71121F',
+              crimson: '#8E1929',
+              cream: '#FDF8F2',
+              vanilla: '#F4E6D4',
+              caramel: '#C89656',
+              gold: '#E2B87D',
+              choco: '#2A080C',
+            }
+          },
+          fontFamily: {
+            display: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['"Inter"', 'system-ui', 'sans-serif'],
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --pepper-maroon: #5E0B15;
+      --pepper-burgundy: #71121F;
+      --pepper-cream: #FDF8F2;
+      --pepper-vanilla: #F4E6D4;
+      --pepper-caramel: #C89656;
+      --pepper-gold: #E2B87D;
+      --pepper-choco: #2A080C;
+    }
+
+    body {
+      background-color: var(--pepper-cream);
+      color: var(--pepper-choco);
+      font-family: 'Inter', sans-serif;
+      overflow-x: hidden;
+    }
+
+    /* Effervescent Floating Bubbles Background */
+    .bubble-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .fizz-bubble {
+      position: absolute;
+      bottom: -40px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, rgba(255, 255, 255, 0.85), rgba(200, 150, 86, 0.25));
+      border: 1px solid rgba(200, 150, 86, 0.35);
+      animation: riseFizz linear infinite;
+    }
+
+    @keyframes riseFizz {
+      0% {
+        transform: translateY(0) translateX(0) scale(0.8);
+        opacity: 0;
+      }
+      15% {
+        opacity: 0.75;
+      }
+      85% {
+        opacity: 0.6;
+      }
+      100% {
+        transform: translateY(-110vh) translateX(var(--drift, 20px)) scale(1.15);
+        opacity: 0;
+      }
+    }
+
+    /* Corner Minigame Emblem Pulse & Wobble */
+    @keyframes logoFloat {
+      0%, 100% { transform: translateY(0) rotate(-3deg); }
+      50% { transform: translateY(-5px) rotate(3deg); }
+    }
+
+    .corner-logo-btn {
+      animation: logoFloat 3.4s ease-in-out infinite;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease;
+    }
+
+    .corner-logo-btn:hover {
+      animation-play-state: paused;
+      transform: scale(1.12) rotate(-4deg);
+      box-shadow: 0 14px 30px rgba(94, 11, 21, 0.45);
+    }
+
+    /* Scroll Fade Reveal */
+    .reveal-section {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.7s ease-out, transform 0.7s ease-out;
+    }
+    .reveal-section.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* Cream Soda Swirl Gradient */
+    .cream-soda-hero {
+      background:
+        radial-gradient(circle at 82% 22%, rgba(226, 184, 125, 0.35) 0%, transparent 45%),
+        radial-gradient(circle at 15% 80%, rgba(113, 18, 31, 0.14) 0%, transparent 50%),
+        linear-gradient(135deg, #FDF8F2 0%, #F4E6D4 55%, #EAD3B7 100%);
+    }
+
+    .burgundy-cream-card {
+      background: linear-gradient(145deg, #5E0B15 0%, #71121F 65%, #4A0710 100%);
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 10px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #F4E6D4;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #71121F;
+      border-radius: 9999px;
+      border: 2px solid #F4E6D4;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #5E0B15;
+    }
+
+    /* Game Canvas Styling */
+    #gameCanvas {
+      display: block;
+      width: 100%;
+      height: 100%;
+      touch-action: none;
+    }
+  </style>
+</head>
+<body class="relative selection:bg-pepper-maroon selection:text-pepper-cream">
+
+  <!-- Ambient Effervescent Bubbles Layer -->
+  <div id="bubbleContainer" class="bubble-container" aria-hidden="true"></div>
+
+  <!-- Sticky Navigation Bar -->
+  <header class="sticky top-0 z-40 bg-pepper-maroon/95 backdrop-blur-md text-pepper-cream border-b-2 border-pepper-caramel shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-18 py-2.5 gap-3">
+        <!-- Brand Title -->
+        <a href="#top" class="flex items-center gap-3 group focus:outline-none">
+          <div class="w-10 h-10 rounded-full bg-pepper-cream border-2 border-pepper-gold flex items-center justify-center shadow-inner shrink-0 group-hover:scale-105 transition-transform">
+            <span class="font-display font-black text-pepper-maroon text-base tracking-tighter">1885</span>
+          </div>
+          <div>
+            <span class="font-display font-black text-lg sm:text-xl tracking-wide text-pepper-cream block leading-none">
+              A Glorious History
+            </span>
+            <span class="text-xs font-semibold uppercase tracking-widest text-pepper-gold">
+              The 23-Flavor Chronicle
+            </span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-6 text-sm font-semibold">
+          <a href="#timeline" class="hover:text-pepper-gold transition-colors py-1">Timeline</a>
+          <a href="#flavors" class="hover:text-pepper-gold transition-colors py-1">The Flavors</a>
+          <a href="#rankings" class="hover:text-pepper-gold transition-colors py-1">Fan Rankings</a>
+          <a href="#donate-refs" class="hover:text-pepper-gold transition-colors py-1">Archive &amp; Donate</a>
+        </nav>
+
+        <!-- Corner Emblem Trigger for Minigame -->
+        <div class="relative flex items-center">
+          <button
+            id="launchGameBtn"
+            type="button"
+            aria-label="Play Catch the Falling Dr. Peppers Minigame"
+            class="corner-logo-btn relative flex items-center gap-2 bg-gradient-to-br from-pepper-cream via-pepper-vanilla to-pepper-gold text-pepper-maroon px-3.5 py-2 rounded-full border-2 border-pepper-gold shadow-md cursor-pointer focus:outline-none focus:ring-2 focus:ring-pepper-gold"
+          >
+            <!-- Stylized Vintage Oval Emblem SVG -->
+            <svg class="w-7 h-7 shrink-0" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+              <ellipse cx="32" cy="32" rx="30" ry="22" transform="rotate(-12 32 32)" fill="#5E0B15" stroke="#C89656" stroke-width="3"/>
+              <text x="32" y="36" text-anchor="middle" fill="#FDF8F2" font-family="Georgia, serif" font-weight="900" font-size="16" transform="rotate(-12 32 32)">Dr.P</text>
+            </svg>
+            <div class="text-left leading-tight pr-1">
+              <span class="block text-[10px] font-extrabold uppercase tracking-wider text-pepper-burgundy">Arcade Mode</span>
+              <span class="block text-xs font-black text-pepper-choco">Catch 'Em!</span>
+            </div>
+            <!-- Ping Dot -->
+            <span class="absolute -top-1 -right-1 flex h-3.5 w-3.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-pepper-gold opacity-85"></span>
+              <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-pepper-crimson border border-pepper-cream"></span>
+            </span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Quick Links Bar -->
+      <div class="flex md:hidden items-center justify-around border-t border-pepper-burgundy/80 py-2 text-xs font-semibold text-pepper-vanilla">
+        <a href="#timeline" class="hover:text-pepper-gold px-2 py-1">Timeline</a>
+        <a href="#flavors" class="hover:text-pepper-gold px-2 py-1">Flavors</a>
+        <a href="#rankings" class="hover:text-pepper-gold px-2 py-1">Rankings</a>
+        <a href="#donate-refs" class="hover:text-pepper-gold px-2 py-1">Donate &amp; Refs</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main id="top" class="relative z-10">
+
+    <!-- HERO SECTION -->
+    <section class="cream-soda-hero border-b-4 border-pepper-caramel/60 py-14 sm:py-20 lg:py-24 overflow-hidden">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-12 items-center">
+
+          <!-- Left Copy -->
+          <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+            <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-pepper-maroon text-pepper-vanilla text-xs sm:text-sm font-bold tracking-wide shadow-sm border border-pepper-caramel">
+              <span>EST. 1885 • WACO, TEXAS</span>
+              <span class="text-pepper-gold">•</span>
+              <span>CREAM SODA EDITION</span>
+            </div>
+
+            <h1 class="font-display font-black text-4xl sm:text-5xl lg:text-6xl text-pepper-maroon leading-tight">
+              A Glorious History: <br />
+              <span class="text-transparent bg-clip-text bg-gradient-to-r from-pepper-maroon via-pepper-crimson to-pepper-caramel">
+                Dr. Pepper
+              </span>
+            </h1>
+
+            <p class="text-lg sm:text-xl text-pepper-choco/90 font-medium max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+              Celebrating everyone’s favorite 23-flavor <span class="italic font-semibold text-pepper-burgundy">“condiment” of a soda</span>—neither cola nor root beer, but a velvety, spiced, cherry-vanilla masterpiece born behind a Waco drugstore counter.
+            </p>
+
+            <!-- Interactive 23 Mystery Flavors Badge -->
+            <div class="pt-1">
+              <button
+                id="mysteryFlavorBtn"
+                type="button"
+                class="inline-flex items-center gap-3 bg-pepper-vanilla hover:bg-pepper-gold/30 border-2 border-pepper-caramel rounded-2xl px-4 py-3 text-left transition-all shadow-sm cursor-pointer group"
+              >
+                <span class="w-10 h-10 rounded-xl bg-pepper-maroon text-pepper-gold font-display font-black text-lg flex items-center justify-center shrink-0 group-hover:rotate-12 transition-transform">
+                  23
+                </span>
+                <div>
+                  <span class="block text-xs font-extrabold uppercase tracking-wider text-pepper-burgundy">
+                    Tap to Sample a Rumored Flavor Note
+                  </span>
+                  <span id="mysteryFlavorText" class="block text-sm font-bold text-pepper-choco">
+                    Amaretto, Blackberry, Caramel, Cherry &amp; Vanilla Cream...
+                  </span>
+                </div>
+              </button>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex flex-wrap items-center justify-center lg:justify-start gap-4 pt-2">
+              <a
+                href="#timeline"
+                class="px-6 py-3.5 rounded-xl bg-pepper-maroon hover:bg-pepper-burgundy text-pepper-cream font-bold shadow-lg shadow-pepper-maroon/25 transition-all hover:-translate-y-0.5"
+              >
+                Explore the 1885 Timeline
+              </a>
+              <button
+                type="button"
+                onclick="openMinigameModal()"
+                class="px-6 py-3.5 rounded-xl bg-pepper-gold hover:bg-pepper-caramel text-pepper-choco font-extrabold border-2 border-pepper-maroon/20 shadow-md transition-all hover:-translate-y-0.5 cursor-pointer"
+              >
+                Play Falling Peppers Game
+              </button>
+            </div>
+          </div>
+
+          <!-- Right Visual: Hero Cream Soda & Dr. Pepper Illustrated Can + Fountain Glass -->
+          <div class="lg:col-span-5 flex justify-center">
+            <div class="relative w-full max-w-sm">
+              <!-- Decorative Halo -->
+              <div class="absolute inset-0 bg-gradient-to-tr from-pepper-maroon/20 via-pepper-caramel/30 to-pepper-vanilla rounded-full blur-2xl scale-105"></div>
+
+              <!-- Vintage Apothecary Card Frame with Custom SVG Illustration & Curated Photography Fallback -->
+              <div class="relative burgundy-cream-card rounded-3xl p-6 sm:p-8 border-4 border-pepper-caramel shadow-2xl text-pepper-cream text-center">
+                <div class="flex justify-between items-center text-xs font-bold uppercase tracking-widest text-pepper-gold mb-4">
+                  <span>10 • 2 • 4</span>
+                  <span>Authentic Blend</span>
+                </div>
+
+                <!-- Detailed Custom SVG Illustration of Dr. Pepper & Cream Soda Can + Ice Cream Float -->
+                <div class="my-2 flex justify-center">
+                  <svg class="w-64 h-64 drop-shadow-2xl" viewBox="0 0 260 260" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Dr. Pepper and Cream Soda Can Illustration">
+                    <!-- Cream Soda Swirl Backdrop -->
+                    <circle cx="130" cy="130" r="108" fill="#FDF8F2" fill-opacity="0.1"/>
+                    <circle cx="130" cy="130" r="88" stroke="#E2B87D" stroke-width="2" stroke-dasharray="6 6"/>
+
+                    <!-- Can Body -->
+                    <defs>
+                      <linearGradient id="canBodyGrad" x1="72" y1="45" x2="188" y2="215" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#8E1929"/>
+                        <stop offset="48%" stop-color="#5E0B15"/>
+                        <stop offset="72%" stop-color="#F4E6D4"/>
+                        <stop offset="100%" stop-color="#C89656"/>
+                      </linearGradient>
+                      <linearGradient id="silverRim" x1="75" y1="0" x2="185" y2="0" gradientUnits="userSpaceOnUse">
+                        <stop offset="0%" stop-color="#D6D3D1"/>
+                        <stop offset="50%" stop-color="#FFFFFF"/>
+                        <stop offset="100%" stop-color="#A8A29E"/>
+                      </linearGradient>
+                    </defs>
+
+                    <!-- Can Shadow -->
+                    <ellipse cx="130" cy="228" rx="54" ry="10" fill="#2A080C" fill-opacity="0.45"/>
+
+                    <!-- Top Rim -->
+                    <path d="M84 44C84 39 176 39 176 44L182 54H78L84 44Z" fill="url(#silverRim)"/>
+                    <!-- Main Cylinder -->
+                    <rect x="78" y="54" width="104" height="160" rx="8" fill="url(#canBodyGrad)" stroke="#E2B87D" stroke-width="2"/>
+                    <!-- Bottom Rim -->
+                    <path d="M80 214H180L173 222C173 225 87 225 87 222L80 214Z" fill="url(#silverRim)"/>
+
+                    <!-- Cream Splash Wave Across Can -->
+                    <path d="M78 145C102 132 128 164 152 146C166 135 175 138 182 142V206C182 210 178 214 174 214H86C82 214 78 210 78 206V145Z" fill="#FDF8F2"/>
+                    <path d="M78 153C104 140 128 170 154 152C167 143 176 146 182 149V206C182 210 178 214 174 214H86C82 214 78 210 78 206V153Z" fill="#F4E6D4"/>
+
+                    <!-- Tilted Oval Emblem -->
+                    <ellipse cx="130" cy="112" rx="44" ry="27" transform="rotate(-14 130 112)" fill="#5E0B15" stroke="#E2B87D" stroke-width="3.5"/>
+                    <text x="130" y="117" text-anchor="middle" fill="#FDF8F2" font-family="Georgia, serif" font-weight="900" font-size="22" transform="rotate(-14 130 112)">Dr Pepper</text>
+
+                    <!-- Cream Soda Banner -->
+                    <rect x="90" y="164" width="80" height="24" rx="12" fill="#5E0B15"/>
+                    <text x="130" y="179" text-anchor="middle" fill="#E2B87D" font-family="Inter, sans-serif" font-weight="800" font-size="9.5" letter-spacing="1.2">CREAM SODA</text>
+
+                    <!-- Fizz Sparkles -->
+                    <circle cx="56" cy="82" r="5" fill="#E2B87D"/>
+                    <circle cx="204" cy="74" r="6" fill="#FDF8F2"/>
+                    <circle cx="212" cy="128" r="4" fill="#E2B87D"/>
+                    <circle cx="48" cy="154" r="4.5" fill="#FDF8F2"/>
+                  </svg>
+                </div>
+
+                <p class="font-display italic text-lg text-pepper-vanilla">
+                  “Drink a Bite to Eat at 10, 2, and 4 O’Clock”
+                </p>
+                <p class="text-xs text-pepper-gold/90 mt-1">
+                  Click the top-right badge anytime to play the Arcade Catcher!
+                </p>
+              </div>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 1: TIMELINE OF MAJOR ACHIEVEMENTS -->
+    <section id="timeline" class="reveal-section py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-3xl mx-auto mb-12">
+        <span class="text-xs font-extrabold uppercase tracking-widest text-pepper-burgundy bg-pepper-vanilla px-3.5 py-1.5 rounded-full border border-pepper-caramel">
+          Chronicles of the Old Corner Drug Store
+        </span>
+        <h2 class="font-display font-black text-3xl sm:text-5xl text-pepper-maroon mt-4">
+          Timeline of Major Achievements
+        </h2>
+        <p class="text-pepper-choco/80 mt-3 text-base sm:text-lg">
+          From a pharmacist’s aromatic soda fountain experiment in 1885 to America’s #2 carbonated soft drink brand. Click any milestone card to reveal secret historical trivia.
+        </p>
+
+        <!-- Era Filter Pills -->
+        <div class="flex flex-wrap justify-center gap-2 mt-6" id="timelineFilters">
+          <button type="button" data-era="all" class="era-btn active px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pepper-maroon text-pepper-cream shadow cursor-pointer transition">
+            All Eras
+          </button>
+          <button type="button" data-era="origins" class="era-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pepper-vanilla text-pepper-choco hover:bg-pepper-gold/40 border border-pepper-caramel cursor-pointer transition">
+            1885–1910 Origins
+          </button>
+          <button type="button" data-era="golden" class="era-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pepper-vanilla text-pepper-choco hover:bg-pepper-gold/40 border border-pepper-caramel cursor-pointer transition">
+            1920s–1970s Golden Ads
+          </button>
+          <button type="button" data-era="modern" class="era-btn px-4 py-2 rounded-full text-xs sm:text-sm font-bold bg-pepper-vanilla text-pepper-choco hover:bg-pepper-gold/40 border border-pepper-caramel cursor-pointer transition">
+            2000s–Present Cream Era
+          </button>
+        </div>
+      </div>
+
+      <!-- Vertical Timeline Container -->
+      <div class="relative max-w-4xl mx-auto">
+        <!-- Center Vertical Line -->
+        <div class="hidden sm:block absolute left-1/2 transform -translate-x-1/2 h-full w-1 bg-gradient-to-b from-pepper-maroon via-pepper-caramel to-pepper-maroon rounded-full"></div>
+
+        <div id="timelineGrid" class="space-y-8">
+          <!-- Populated dynamically via JS for interactive expansion & filtering -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THE MULTIPLE FLAVORS SHOWCASE -->
+    <section id="flavors" class="reveal-section py-16 sm:py-24 bg-pepper-vanilla/65 border-y-2 border-pepper-caramel/50">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-3xl mx-auto mb-12">
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pepper-cream bg-pepper-maroon px-3.5 py-1.5 rounded-full">
+            23 Base Flavors + Endless Variations
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-pepper-maroon mt-4">
+            The Glorious Flavor Vault
+          </h2>
+          <p class="text-pepper-choco/80 mt-3 text-base sm:text-lg">
+            Select any variety below to inspect its tasting notes, launch history, and interactive sensory profile breakdown.
+          </p>
+        </div>
+
+        <!-- Interactive Flavor Detail Inspector Panel -->
+        <div id="flavorInspector" class="burgundy-cream-card rounded-3xl p-6 sm:p-8 lg:p-10 text-pepper-cream border-2 border-pepper-gold shadow-2xl mb-12">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <!-- Left Can Graphic & Badge -->
+            <div class="lg:col-span-4 flex flex-col items-center text-center">
+              <div id="inspectorCanVisual" class="w-40 h-52 rounded-2xl shadow-2xl border-2 border-pepper-gold flex flex-col items-center justify-between p-4 transition-all duration-300">
+                <!-- Dynamic mini-can rendered by JS -->
+              </div>
+              <span id="inspectorYearBadge" class="mt-4 inline-block px-3.5 py-1 rounded-full bg-pepper-gold text-pepper-choco text-xs font-extrabold uppercase tracking-wider">
+                Introduced 1885
+              </span>
+            </div>
+
+            <!-- Middle Description -->
+            <div class="lg:col-span-4 space-y-3">
+              <div class="text-xs font-bold uppercase tracking-widest text-pepper-gold" id="inspectorTagline">
+                The Unrivaled Original
+              </div>
+              <h3 id="inspectorTitle" class="font-display font-black text-3xl sm:text-4xl text-pepper-cream">
+                Dr. Pepper Original
+              </h3>
+              <p id="inspectorDesc" class="text-pepper-vanilla/95 text-sm sm:text-base leading-relaxed">
+                The iconic 23-flavor symphony blending cherry, vanilla, caramel, blackberry, and warm baking spices into an unmistakable taste.
+              </p>
+              <div class="pt-2">
+                <span class="text-xs font-semibold text-pepper-gold block mb-1">Best Paired With:</span>
+                <span id="inspectorPairing" class="inline-block bg-pepper-maroon/80 border border-pepper-caramel/60 rounded-xl px-3 py-1.5 text-xs font-medium text-pepper-cream">
+                  Texas Smoked Brisket, Salted Peanuts, or Vanilla Bean Ice Cream
+                </span>
+              </div>
+            </div>
+
+            <!-- Right Sensory Bars -->
+            <div class="lg:col-span-4 bg-pepper-choco/40 rounded-2xl p-5 border border-pepper-caramel/40 space-y-4">
+              <h4 class="text-xs font-extrabold uppercase tracking-widest text-pepper-gold">
+                Sensory Flavor Profile
+              </h4>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Sweetness</span>
+                  <span id="statSweetVal">85%</span>
+                </div>
+                <div class="w-full h-2.5 bg-pepper-cream/15 rounded-full overflow-hidden">
+                  <div id="statSweetBar" class="h-full bg-pepper-gold rounded-full transition-all duration-500" style="width: 85%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>23-Flavor Spice</span>
+                  <span id="statSpiceVal">95%</span>
+                </div>
+                <div class="w-full h-2.5 bg-pepper-cream/15 rounded-full overflow-hidden">
+                  <div id="statSpiceBar" class="h-full bg-pepper-crimson rounded-full transition-all duration-500" style="width: 95%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Vanilla Creaminess</span>
+                  <span id="statCreamVal">60%</span>
+                </div>
+                <div class="w-full h-2.5 bg-pepper-cream/15 rounded-full overflow-hidden">
+                  <div id="statCreamBar" class="h-full bg-pepper-vanilla rounded-full transition-all duration-500" style="width: 60%"></div>
+                </div>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-xs font-bold mb-1">
+                  <span>Crisp Effervescence</span>
+                  <span id="statFizzVal">90%</span>
+                </div>
+                <div class="w-full h-2.5 bg-pepper-cream/15 rounded-full overflow-hidden">
+                  <div id="statFizzBar" class="h-full bg-amber-300 rounded-full transition-all duration-500" style="width: 90%"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Grid of Flavor Cards -->
+        <div id="flavorCardsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <!-- Populated via JS -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: POPULAR NON-ORIGINAL FLAVORS RANKING -->
+    <section id="rankings" class="reveal-section py-16 sm:py-24 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+        <div>
+          <span class="text-xs font-extrabold uppercase tracking-widest text-pepper-burgundy bg-pepper-vanilla px-3.5 py-1.5 rounded-full border border-pepper-caramel">
+            Live Pepper Fan Leaderboard
+          </span>
+          <h2 class="font-display font-black text-3xl sm:text-5xl text-pepper-maroon mt-4">
+            Most Popular Non-Original Flavors
+          </h2>
+          <p class="text-pepper-choco/80 mt-2 text-base sm:text-lg max-w-2xl">
+            Ranked by Pepper devotees nationwide. Cast your vote for your favorite spin-off flavor to update the live community standings!
+          </p>
+        </div>
+
+        <div class="bg-pepper-vanilla border-2 border-pepper-caramel rounded-2xl px-5 py-3 text-sm font-bold text-pepper-maroon shrink-0">
+          Total Community Votes: <span id="totalVotesCount" class="font-black text-lg text-pepper-burgundy">14,820</span>
+        </div>
+      </div>
+
+      <div id="rankingsList" class="space-y-4">
+        <!-- Populated via JS -->
+      </div>
+    </section>
+
+    <!-- SECTION 4: DONATION BUTTON & HISTORICAL REFERENCES -->
+    <section id="donate-refs" class="reveal-section py-16 sm:py-24 bg-pepper-maroon text-pepper-cream border-t-4 border-pepper-caramel">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+
+          <!-- Left Column: Donation & Soda Preservation Fund -->
+          <div class="lg:col-span-6 bg-pepper-cream text-pepper-choco rounded-3xl p-6 sm:p-8 border-4 border-pepper-gold shadow-2xl">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-pepper-vanilla text-pepper-maroon text-xs font-extrabold uppercase tracking-wider mb-3">
+              Soda Fountain Preservation
+            </div>
+            <h2 class="font-display font-black text-3xl sm:text-4xl text-pepper-maroon">
+              Support the Soda Archive
+            </h2>
+            <p class="text-pepper-choco/85 mt-3 text-sm sm:text-base leading-relaxed">
+              Keep vintage soda fountain history, glass bottle preservation, and 23-flavor research bubbling! Choose a symbolic contribution tier to toast Charles Alderton’s legacy.
+            </p>
+
+            <!-- Tier Selection Buttons -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 my-6" id="donationTiers">
+              <button type="button" data-amount="1.85" data-label="1885 Fountain Pour" class="tier-btn active-tier p-4 rounded-2xl border-2 border-pepper-maroon bg-pepper-maroon text-pepper-cream text-left transition cursor-pointer">
+                <span class="block font-display font-black text-2xl text-pepper-gold">$1.85</span>
+                <span class="block text-xs font-bold mt-1">1885 Fountain Pour</span>
+              </button>
+
+              <button type="button" data-amount="2.30" data-label="23-Flavor Patron" class="tier-btn p-4 rounded-2xl border-2 border-pepper-caramel bg-pepper-vanilla hover:bg-pepper-gold/30 text-pepper-choco text-left transition cursor-pointer">
+                <span class="block font-display font-black text-2xl text-pepper-maroon">$2.30</span>
+                <span class="block text-xs font-bold mt-1">23-Flavor Patron</span>
+              </button>
+
+              <button type="button" data-amount="10.24" data-label="10-2-4 VIP Club" class="tier-btn p-4 rounded-2xl border-2 border-pepper-caramel bg-pepper-vanilla hover:bg-pepper-gold/30 text-pepper-choco text-left transition cursor-pointer">
+                <span class="block font-display font-black text-2xl text-pepper-maroon">$10.24</span>
+                <span class="block text-xs font-bold mt-1">10-2-4 VIP Club</span>
+              </button>
+            </div>
+
+            <!-- Primary Donation CTA Button -->
+            <button
+              id="donateNowBtn"
+              type="button"
+              class="w-full py-4 px-6 rounded-2xl bg-gradient-to-r from-pepper-maroon via-pepper-burgundy to-pepper-crimson hover:brightness-110 text-pepper-cream font-extrabold text-base sm:text-lg shadow-xl border-2 border-pepper-gold flex items-center justify-center gap-3 transition-transform active:scale-98 cursor-pointer"
+            >
+              <span>Pour a Donation (<span id="selectedDonateAmount">$1.85</span>)</span>
+              <span aria-hidden="true">🥤</span>
+            </button>
+
+            <p class="text-xs text-pepper-choco/65 mt-3 text-center">
+              *Interactive tribute pledge supporting historical beverage education &amp; the Waco Soda Heritage spirit.
+            </p>
+          </div>
+
+          <!-- Right Column: Historical References & Citations -->
+          <div class="lg:col-span-6 space-y-6">
+            <div>
+              <span class="text-xs font-extrabold uppercase tracking-widest text-pepper-gold">
+                Verified Archives &amp; Bibliography
+              </span>
+              <h2 class="font-display font-black text-3xl sm:text-4xl text-pepper-cream mt-2">
+                Historical References
+              </h2>
+              <p class="text-pepper-vanilla/85 mt-2 text-sm sm:text-base">
+                The milestones, dates, and flavor histories documented on this site draw from established Texas historical archives and beverage industry records:
+              </p>
+            </div>
+
+            <ul class="space-y-4 text-sm">
+              <li class="bg-pepper-burgundy/70 border border-pepper-caramel/40 rounded-2xl p-4">
+                <span class="font-bold text-pepper-gold block">1. Dr. Pepper Museum &amp; Free Enterprise Institute (Waco, TX)</span>
+                <span class="text-pepper-vanilla/90">
+                  Archival records on Charles Alderton, Wade Morrison, Robert S. Lazenby, and the original 1906 Artesian Manufacturing &amp; Bottling Company building at 300 South 5th Street, Waco, Texas.
+                </span>
+              </li>
+              <li class="bg-pepper-burgundy/70 border border-pepper-caramel/40 rounded-2xl p-4">
+                <span class="font-bold text-pepper-gold block">2. Texas State Historical Association (TSHA) — Handbook of Texas</span>
+                <span class="text-pepper-vanilla/90">
+                  Entry on <em>“Dr Pepper”</em> detailing its 1885 creation at Morrison’s Old Corner Drug Store, its 1904 Louisiana Purchase Exposition debut in St. Louis, and its distinction as the oldest major soft drink brand in the United States.
+                </span>
+              </li>
+              <li class="bg-pepper-burgundy/70 border border-pepper-caramel/40 rounded-2xl p-4">
+                <span class="font-bold text-pepper-gold block">3. Dr. Walter Eddy &amp; The “10, 2, and 4” Nutritional Campaign (1927–1930s)</span>
+                <span class="text-pepper-vanilla/90">
+                  Columbia University physiological chemistry studies on blood sugar dips at 10:30 AM, 2:30 PM, and 4:30 PM that inspired the famous clock-face slogan “Drink a Bite to Eat.”
+                </span>
+              </li>
+              <li class="bg-pepper-burgundy/70 border border-pepper-caramel/40 rounded-2xl p-4">
+                <span class="font-bold text-pepper-gold block">4. Keurig Dr Pepper (KDP) Flavor &amp; Market Milestones</span>
+                <span class="text-pepper-vanilla/90">
+                  Brand release archives covering Dr. Pepper &amp; Cream Soda (2020), Strawberries &amp; Cream (2023), Creamy Coconut (2024), and Beverage Digest market share reports.
+                </span>
+              </li>
+            </ul>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-pepper-choco text-pepper-vanilla/80 py-8 border-t border-pepper-caramel/30 text-center text-xs sm:text-sm px-4">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+      <p class="font-display font-bold text-pepper-gold">
+        A Glorious History: Dr. Pepper • Cream Soda Edition
+      </p>
+      <p>
+        Created as an interactive historical tribute. Click the corner logo anytime to play the minigame!
+      </p>
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 1: CATCH THE FALLING DR. PEPPERS ARCADE MINIGAME                -->
+  <!-- ===================================================================== -->
+  <div
+    id="minigameModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-pepper-choco/85 backdrop-blur-md p-3 sm:p-6"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="gameModalTitle"
+  >
+    <div class="relative w-full max-w-2xl bg-pepper-cream border-4 border-pepper-caramel rounded-3xl shadow-2xl overflow-hidden flex flex-col">
+      <!-- Game Header -->
+      <div class="bg-pepper-maroon text-pepper-cream px-5 py-3.5 flex items-center justify-between border-b-2 border-pepper-gold">
+        <div class="flex items-center gap-2.5">
+          <span class="text-xl">🥤</span>
+          <div>
+            <h3 id="gameModalTitle" class="font-display font-black text-lg sm:text-xl leading-none text-pepper-cream">
+              Catch the Falling Dr. Peppers!
+            </h3>
+            <span class="text-[11px] text-pepper-gold font-semibold">
+              Move crate with Mouse, Touch, or ← / → Arrow Keys
+            </span>
+          </div>
+        </div>
+        <button
+          id="closeGameBtn"
+          type="button"
+          class="px-3 py-1.5 rounded-xl bg-pepper-burgundy hover:bg-pepper-crimson text-pepper-cream text-xs font-extrabold border border-pepper-gold cursor-pointer"
+        >
+          ✕ Exit
+        </button>
+      </div>
+
+      <!-- HUD Bar -->
+      <div class="bg-pepper-vanilla px-5 py-2.5 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm font-extrabold text-pepper-choco border-b border-pepper-caramel">
+        <div>Score: <span id="gameScore" class="text-pepper-maroon text-base">0</span></div>
+        <div>Best: <span id="gameHighScore" class="text-pepper-burgundy">0</span></div>
+        <div>Level: <span id="gameLevel" class="text-pepper-maroon">1</span></div>
+        <div>Lives: <span id="gameLives" class="text-red-700 tracking-wider">❤️❤️❤️</span></div>
+      </div>
+
+      <!-- Responsive Canvas Wrapper -->
+      <div id="gameCanvasWrapper" class="relative w-full h-[360px] sm:h-[420px] bg-gradient-to-b from-[#FDF8F2] via-[#F4E6D4] to-[#E6CCA8] select-none overflow-hidden">
+        <canvas id="gameCanvas"></canvas>
+
+        <!-- Start / Game Over Overlay Inside Canvas -->
+        <div id="gameOverlay" class="absolute inset-0 bg-pepper-maroon/88 backdrop-blur-xs flex flex-col items-center justify-center text-center p-6 text-pepper-cream">
+          <div class="w-16 h-16 rounded-full bg-pepper-gold text-pepper-maroon font-display font-black text-2xl flex items-center justify-center mb-3 shadow-lg border-2 border-pepper-cream">
+            23
+          </div>
+          <h4 id="gameOverlayTitle" class="font-display font-black text-2xl sm:text-3xl text-pepper-cream">
+            1885 Soda Fountain Rush
+          </h4>
+          <p id="gameOverlayDesc" class="text-xs sm:text-sm text-pepper-vanilla max-w-md mt-2 leading-relaxed">
+            Catch classic <strong>Dr. Pepper (+10)</strong> and golden <strong>Cream Soda (+25)</strong> cans! Avoid spilled flat puddles (<strong>-1 Life</strong>).
+          </p>
+          <button
+            id="startGameLoopBtn"
+            type="button"
+            class="mt-5 px-7 py-3 rounded-2xl bg-pepper-gold hover:bg-pepper-caramel text-pepper-choco font-black text-sm sm:text-base shadow-xl border-2 border-pepper-cream cursor-pointer transition-transform hover:scale-105"
+          >
+            Start Catching!
+          </button>
+        </div>
+      </div>
+
+      <!-- Mobile Touch Control Pad for Accessibility -->
+      <div class="bg-pepper-vanilla px-4 py-2.5 flex items-center justify-between gap-3 border-t border-pepper-caramel sm:hidden">
+        <button id="touchLeftBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-pepper-maroon text-pepper-cream font-black text-sm active:bg-pepper-burgundy">
+          ◀ Move Left
+        </button>
+        <button id="touchRightBtn" type="button" class="flex-1 py-2.5 rounded-xl bg-pepper-maroon text-pepper-cream font-black text-sm active:bg-pepper-burgundy">
+          Move Right ▶
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MODAL 2: DONATION CELEBRATION & CUSTOM MESSAGE BOX (NO alert())       -->
+  <!-- ===================================================================== -->
+  <div
+    id="donationModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center bg-pepper-choco/80 backdrop-blur-sm p-4"
+    role="dialog"
+    aria-modal="true"
+  >
+    <div class="max-w-md w-full bg-pepper-cream border-4 border-pepper-gold rounded-3xl p-6 sm:p-8 text-center shadow-2xl relative">
+      <div class="w-16 h-16 mx-auto rounded-full bg-pepper-maroon text-pepper-gold flex items-center justify-center text-3xl mb-4 shadow-md">
+        🥂
+      </div>
+      <h3 class="font-display font-black text-2xl sm:text-3xl text-pepper-maroon">
+        A Fizzy Toast to You!
+      </h3>
+      <p id="donationModalMessage" class="text-pepper-choco/90 text-sm sm:text-base mt-3 leading-relaxed">
+        Thank you for pledging $1.85 to the Waco Soda Heritage Archive!
+      </p>
+      <div class="mt-4 p-3 rounded-2xl bg-pepper-vanilla border border-pepper-caramel text-xs font-bold text-pepper-burgundy">
+        Official Honorary Title Unlocked: <br />
+        <span id="donationBadgeTitle" class="text-sm font-black text-pepper-maroon">Master Soda Jerk of 1885</span>
+      </div>
+      <button
+        id="closeDonationModalBtn"
+        type="button"
+        class="mt-6 w-full py-3 rounded-xl bg-pepper-maroon hover:bg-pepper-burgundy text-pepper-cream font-bold cursor-pointer"
+      >
+        Back to the Chronicle
+      </button>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. AMBIENT EFFERVESCENT BUBBLES GENERATOR
+    // -----------------------------------------------------------------------
+    (function createAmbientBubbles() {
+      const container = document.getElementById('bubbleContainer');
+      const bubbleCount = 24;
+      for (let i = 0; i < bubbleCount; i++) {
+        const bubble = document.createElement('span');
+        bubble.className = 'fizz-bubble';
+        const size = Math.random() * 14 + 6;
+        bubble.style.width = `${size}px`;
+        bubble.style.height = `${size}px`;
+        bubble.style.left = `${Math.random() * 100}%`;
+        bubble.style.animationDuration = `${Math.random() * 10 + 9}s`;
+        bubble.style.animationDelay = `${Math.random() * 8}s`;
+        bubble.style.setProperty('--drift', `${(Math.random() - 0.5) * 60}px`);
+        container.appendChild(bubble);
+      }
+    })();
+
+    // -----------------------------------------------------------------------
+    // 2. HERO INTERACTIVE 23 FLAVORS ROTATOR
+    // -----------------------------------------------------------------------
+    const flavorBlends = [
+      'Amaretto, Blackberry, Caramel, Cherry & Vanilla Cream...',
+      'Cola, Almond, Apricot, Clove, Ginger & Molasses...',
+      'Nutmeg, Plum, Prune, Root Beer, Rum & Sarsaparilla...',
+      'Lemon, Orange, Birch Beer, Cardamom & Sweet Vanilla...'
+    ];
+    let blendIndex = 0;
+    document.getElementById('mysteryFlavorBtn').addEventListener('click', () => {
+      blendIndex = (blendIndex + 1) % flavorBlends.length;
+      const textEl = document.getElementById('mysteryFlavorText');
+      textEl.style.opacity = '0.3';
+      setTimeout(() => {
+        textEl.textContent = flavorBlends[blendIndex];
+        textEl.style.opacity = '1';
+      }, 140);
+    });
+
+    // -----------------------------------------------------------------------
+    // 3. INTERACTIVE TIMELINE DATA & RENDERING
+    // -----------------------------------------------------------------------
+    const timelineEvents = [
+      {
+        year: '1885',
+        era: 'origins',
+        title: 'Born at Morrison’s Old Corner Drug Store',
+        summary: 'Pharmacist Charles Alderton formulates a unique fruit-and-spice syrup in Waco, Texas, inspired by the aroma of all the fruit syrups mixed together at the soda fountain.',
+        trivia: 'Originally called simply a “Waco” by customers, drugstore owner Wade Morrison named it “Dr. Pepper” after Dr. Charles Pepper, a Virginia physician he once worked for.'
+      },
+      {
+        year: '1904',
+        era: 'origins',
+        title: 'The St. Louis World’s Fair Debut',
+        summary: 'Robert S. Lazenby and Wade Morrison introduce Dr. Pepper to 20 million visitors at the Louisiana Purchase Exposition—the same fair that popularized ice cream cones and hamburgers.',
+        trivia: 'Millions of fairgoers tasted Dr. Pepper for the first time, catapulting the regional Texas fountain drink into a national phenomenon.'
+      },
+      {
+        year: '1927',
+        era: 'golden',
+        title: '“Drink a Bite to Eat at 10, 2, and 4”',
+        summary: 'Guided by research from Columbia University’s Dr. Walter Eddy showing energy slumps at 10:30 AM, 2:30 PM, and 4:30 PM, Dr. Pepper launches its iconic clock-face campaign.',
+        trivia: 'For decades, Dr. Pepper bottles and signs featured a clock with hands pointing exclusively to 10, 2, and 4 o’clock!'
+      },
+      {
+        year: '1962',
+        era: 'golden',
+        title: 'Dietetic Dr. Pepper & Hot Dr. Pepper',
+        summary: 'Dr. Pepper launches its low-calorie diet formulation and famously promotes “Hot Dr. Pepper”—steaming the soda to 180°F and pouring it over a fresh lemon slice in winter.',
+        trivia: 'Hot Dr. Pepper became a beloved holiday tailgate tradition across Texas and the American South throughout the 1960s.'
+      },
+      {
+        year: '1977',
+        era: 'golden',
+        title: '“I’m a Pepper, He’s a Pepper”',
+        summary: 'Choreographed commercials starring David Naughton turn Dr. Pepper drinkers into an exuberant dance movement celebrating individuality (“Be a Pepper”).',
+        trivia: 'Barry Manilow was among the prominent composers and arrangers who worked on early jingles for the brand during this era.'
+      },
+      {
+        year: '2020',
+        era: 'modern',
+        title: 'Dr. Pepper & Cream Soda Arrives Permanently',
+        summary: 'Marrying the iconic 23-flavor spice profile with rich, velvety vanilla cream soda, this permanent release becomes one of the most successful soda launches in decades.',
+        trivia: 'The maroon-and-cream color blocking immediately became a fan favorite, inspiring Strawberries & Cream (2023) and Creamy Coconut (2024).'
+      }
+    ];
+
+    function renderTimeline(filterEra = 'all') {
+      const grid = document.getElementById('timelineGrid');
+      const filtered = filterEra === 'all'
+        ? timelineEvents
+        : timelineEvents.filter(item => item.era === filterEra);
+
+      grid.innerHTML = filtered.map((item, idx) => {
+        const isEven = idx % 2 === 0;
+        return `
+          <div class="relative flex flex-col sm:flex-row items-center ${isEven ? 'sm:flex-row' : 'sm:flex-row-reverse'} gap-6">
+            <!-- Card -->
+            <div class="w-full sm:w-5/12">
+              <div
+                onclick="toggleTimelineTrivia(this)"
+                class="bg-pepper-cream hover:bg-pepper-vanilla/90 border-2 border-pepper-caramel rounded-2xl p-5 sm:p-6 shadow-md hover:shadow-xl transition-all cursor-pointer group"
+              >
+                <div class="flex items-center justify-between gap-2 mb-2">
+                  <span class="font-display font-black text-2xl text-pepper-maroon">${item.year}</span>
+                  <span class="text-[11px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full bg-pepper-vanilla text-pepper-burgundy group-hover:bg-pepper-maroon group-hover:text-pepper-cream transition">
+                    + Trivia
+                  </span>
+                </div>
+                <h3 class="font-display font-bold text-xl text-pepper-choco">${item.title}</h3>
+                <p class="text-sm text-pepper-choco/85 mt-2 leading-relaxed">${item.summary}</p>
+                <div class="trivia-box hidden mt-4 pt-3 border-t border-pepper-caramel/50 text-xs sm:text-sm text-pepper-maroon font-medium bg-pepper-vanilla/80 p-3 rounded-xl">
+                  <strong class="uppercase tracking-wider text-[11px] block text-pepper-burgundy mb-1">Archivist Note:</strong>
+                  ${item.trivia}
+                </div>
+              </div>
+            </div>
+
+            <!-- Center Node Badge -->
+            <div class="hidden sm:flex w-2/12 justify-center z-10">
+              <div class="w-11 h-11 rounded-full bg-pepper-maroon border-4 border-pepper-gold text-pepper-cream font-display font-black text-xs flex items-center justify-center shadow-lg">
+                ${item.year.slice(2)}
+              </div>
+            </div>
+
+            <!-- Spacer -->
+            <div class="hidden sm:block w-5/12"></div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.toggleTimelineTrivia = function(cardEl) {
+      const box = cardEl.querySelector('.trivia-box');
+      if (box) {
+        box.classList.toggle('hidden');
+      }
+    };
+
+    document.querySelectorAll('.era-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.era-btn').forEach(b => {
+          b.classList.remove('bg-pepper-maroon', 'text-pepper-cream', 'shadow');
+          b.classList.add('bg-pepper-vanilla', 'text-pepper-choco');
+        });
+        btn.classList.remove('bg-pepper-vanilla', 'text-pepper-choco');
+        btn.classList.add('bg-pepper-maroon', 'text-pepper-cream', 'shadow');
+        renderTimeline(btn.dataset.era);
+      });
+    });
+
+    renderTimeline('all');
+
+    // -----------------------------------------------------------------------
+    // 4. MULTIPLE FLAVORS SHOWCASE & SENSORY PROFILE INSPECTOR
+    // -----------------------------------------------------------------------
+    const flavorsData = [
+      {
+        id: 'original',
+        name: 'Dr. Pepper Original',
+        year: '1885',
+        tagline: 'The 23-Flavor Icon',
+        canBg: 'linear-gradient(145deg, #71121F, #4A0710)',
+        accent: '#FDF8F2',
+        badgeText: 'ORIGINAL 23',
+        desc: 'The unmistakable, bold symphony of 23 secret fruit, caramel, vanilla, and warm spice notes that defies classification.',
+        pairing: 'Texas Smoked Brisket, Salted Peanuts, or Vanilla Ice Cream',
+        stats: { sweet: 85, spice: 95, cream: 60, fizz: 90 }
+      },
+      {
+        id: 'creamsoda',
+        name: 'Dr. Pepper & Cream Soda',
+        year: '2020',
+        tagline: 'Velvety Diner Classic',
+        canBg: 'linear-gradient(145deg, #5E0B15 48%, #F4E6D4 52%)',
+        accent: '#C89656',
+        badgeText: 'CREAM SODA',
+        desc: 'Combines the deep spiced cherry-caramel complexity of Original Dr. Pepper with rich, nostalgic vanilla cream soda smoothness.',
+        pairing: 'Warm Chocolate Chip Cookies, Burgers, or Late-Night Gaming',
+        stats: { sweet: 92, spice: 80, cream: 98, fizz: 86 }
+      },
+      {
+        id: 'strawberries',
+        name: 'Strawberries & Cream',
+        year: '2023',
+        tagline: 'Berry & Whipped Cream Bliss',
+        canBg: 'linear-gradient(145deg, #B8294B 50%, #FDF2F4 52%)',
+        accent: '#F4A2B8',
+        badgeText: 'STRAWBERRY',
+        desc: 'Juicy, sun-ripened strawberry sweetness swirled with velvety cream notes layered right over the classic 23-flavor backbone.',
+        pairing: 'Angel Food Cake, Pretzels, or Summer Patio Lunches',
+        stats: { sweet: 95, spice: 72, cream: 94, fizz: 85 }
+      },
+      {
+        id: 'cherry',
+        name: 'Dr. Pepper Cherry',
+        year: '2009',
+        tagline: 'Extra Fountain Cherry',
+        canBg: 'linear-gradient(145deg, #430812, #991B2E)',
+        accent: '#FCA5A5',
+        badgeText: 'CHERRY',
+        desc: 'Amplifies the signature cherry note already inside the 23 flavors for a vibrant, old-fashioned soda fountain cherry punch.',
+        pairing: 'Pepperoni Pizza, Cherry Pie, or Movie Theater Popcorn',
+        stats: { sweet: 88, spice: 86, cream: 58, fizz: 92 }
+      },
+      {
+        id: 'coconut',
+        name: 'Creamy Coconut',
+        year: '2024',
+        tagline: 'Tropical Dirty-Soda Favorite',
+        canBg: 'linear-gradient(145deg, #5E0B15 45%, #E7F3F5 50%)',
+        accent: '#7DD3FC',
+        badgeText: 'COCONUT',
+        desc: 'Inspired by viral “dirty soda” fountain culture, blending toasted tropical coconut cream with deep spiced Dr. Pepper.',
+        pairing: 'Fresh Lime Wedge, Pineapple Tacos, or Poolside Lounging',
+        stats: { sweet: 91, spice: 75, cream: 96, fizz: 84 }
+      },
+      {
+        id: 'blackberry',
+        name: 'Dr. Pepper Blackberry',
+        year: '2025',
+        tagline: 'Deep Jammy Berry Richness',
+        canBg: 'linear-gradient(145deg, #3B0724, #6B1D4A)',
+        accent: '#D8B4FE',
+        badgeText: 'BLACKBERRY',
+        desc: 'Highlights the lush dark-berry undertones of the original recipe with ripe, juicy blackberry nectar.',
+        pairing: 'Sharp Cheddar Boards, Grilled Pork, or Dark Chocolate',
+        stats: { sweet: 89, spice: 84, cream: 68, fizz: 89 }
+      }
+    ];
+
+    function selectFlavor(flavorId) {
+      const f = flavorsData.find(item => item.id === flavorId) || flavorsData[0];
+
+      document.getElementById('inspectorTitle').textContent = f.name;
+      document.getElementById('inspectorTagline').textContent = f.tagline;
+      document.getElementById('inspectorDesc').textContent = f.desc;
+      document.getElementById('inspectorPairing').textContent = f.pairing;
+      document.getElementById('inspectorYearBadge').textContent = `Introduced ${f.year}`;
+
+      const canVis = document.getElementById('inspectorCanVisual');
+      canVis.style.background = f.canBg;
+      canVis.innerHTML = `
+        <span class="text-[10px] font-black uppercase tracking-widest px-2 py-0.5 rounded-full bg-pepper-choco/70 text-pepper-cream">12 FL OZ</span>
+        <div class="px-3 py-1.5 rounded-full bg-pepper-maroon border-2 border-pepper-gold text-pepper-cream font-display font-black text-base -rotate-6 shadow-md">
+          Dr Pepper
+        </div>
+        <span class="text-[11px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pepper-cream text-pepper-choco shadow">
+          ${f.badgeText}
+        </span>
+      `;
+
+      // Update Sensory Bars
+      document.getElementById('statSweetVal').textContent = `${f.stats.sweet}%`;
+      document.getElementById('statSweetBar').style.width = `${f.stats.sweet}%`;
+
+      document.getElementById('statSpiceVal').textContent = `${f.stats.spice}%`;
+      document.getElementById('statSpiceBar').style.width = `${f.stats.spice}%`;
+
+      document.getElementById('statCreamVal').textContent = `${f.stats.cream}%`;
+      document.getElementById('statCreamBar').style.width = `${f.stats.cream}%`;
+
+      document.getElementById('statFizzVal').textContent = `${f.stats.fizz}%`;
+      document.getElementById('statFizzBar').style.width = `${f.stats.fizz}%`;
+
+      // Highlight selected card
+      document.querySelectorAll('.flavor-card').forEach(card => {
+        if (card.dataset.id === f.id) {
+          card.classList.add('ring-4', 'ring-pepper-maroon', 'bg-pepper-cream');
+        } else {
+          card.classList.remove('ring-4', 'ring-pepper-maroon', 'bg-pepper-cream');
+        }
+      });
+    }
+
+    function renderFlavorCards() {
+      const grid = document.getElementById('flavorCardsGrid');
+      grid.innerHTML = flavorsData.map(f => `
+        <button
+          type="button"
+          data-id="${f.id}"
+          onclick="selectFlavor('${f.id}')"
+          class="flavor-card text-left bg-pepper-cream/90 hover:bg-pepper-cream border-2 border-pepper-caramel rounded-2xl p-5 shadow-md hover:shadow-xl transition-all flex items-start gap-4 cursor-pointer group"
+        >
+          <!-- Mini Can Icon -->
+          <div class="w-14 h-20 rounded-xl shrink-0 border-2 border-pepper-gold shadow-inner flex flex-col items-center justify-center p-1 text-center" style="background: ${f.canBg}">
+            <span class="font-display font-black text-[10px] text-pepper-cream bg-pepper-maroon/90 px-1.5 py-0.5 rounded-full -rotate-6 border border-pepper-gold">
+              Dr.P
+            </span>
+          </div>
+          <div class="flex-1">
+            <div class="flex items-center justify-between gap-2">
+              <span class="text-[11px] font-extrabold uppercase tracking-wider text-pepper-burgundy">${f.year}</span>
+              <span class="text-xs font-bold text-pepper-caramel group-hover:translate-x-1 transition-transform">Inspect →</span>
+            </div>
+            <h3 class="font-display font-bold text-lg text-pepper-choco mt-0.5">${f.name}</h3>
+            <p class="text-xs text-pepper-choco/75 mt-1 line-clamp-2 leading-relaxed">${f.desc}</p>
+          </div>
+        </button>
+      `).join('');
+
+      selectFlavor('creamsoda');
+    }
+
+    renderFlavorCards();
+
+    // -----------------------------------------------------------------------
+    // 5. NON-ORIGINAL FLAVORS RANKING & LIVE VOTING
+    // -----------------------------------------------------------------------
+    const rankingItems = [
+      { id: 'r-cream', name: 'Dr. Pepper & Cream Soda', votes: 4620, note: 'Unmatched vanilla-caramel harmony; the undisputed heavyweight champion of non-original flavors.' },
+      { id: 'r-straw', name: 'Dr. Pepper Strawberries & Cream', votes: 3710, note: 'Viral sensation praised for its authentic strawberry shortcake finish.' },
+      { id: 'r-cherry', name: 'Dr. Pepper Cherry', votes: 2690, note: 'A timeless classic that turns up the cherry volume to eleven.' },
+      { id: 'r-coco', name: 'Dr. Pepper Creamy Coconut', votes: 1840, note: 'Cult-favorite summer release that brings Utah-style dirty soda straight to the can.' },
+      { id: 'r-dark', name: 'Dr. Pepper Dark Berry', votes: 1120, note: 'Limited-edition legend featuring black currant, blackberry, and black cherry notes.' },
+      { id: 'r-black', name: 'Dr. Pepper Blackberry', votes: 840, note: 'Rich, jammy berry depth that pairs effortlessly with the 23 spices.' }
+    ];
+
+    let userVotedId = null;
+
+    function renderRankings() {
+      // Sort descending by votes
+      const sorted = [...rankingItems].sort((a, b) => b.votes - a.votes);
+      const totalVotes = sorted.reduce((sum, item) => sum + item.votes, 0);
+      document.getElementById('totalVotesCount').textContent = totalVotes.toLocaleString();
+
+      const container = document.getElementById('rankingsList');
+      container.innerHTML = sorted.map((item, index) => {
+        const rank = index + 1;
+        const pct = ((item.votes / totalVotes) * 100).toFixed(1);
+        const isVoted = userVotedId === item.id;
+        const medalColor = rank === 1
+          ? 'bg-pepper-gold text-pepper-choco border-pepper-maroon'
+          : rank === 2
+          ? 'bg-pepper-vanilla text-pepper-maroon border-pepper-caramel'
+          : rank === 3
+          ? 'bg-amber-800 text-pepper-cream border-pepper-gold'
+          : 'bg-pepper-maroon text-pepper-cream border-pepper-caramel';
+
+        return `
+          <div class="bg-pepper-cream border-2 ${rank === 1 ? 'border-pepper-gold shadow-lg' : 'border-pepper-caramel/70 shadow-sm'} rounded-2xl p-4 sm:p-5 transition-all">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div class="flex items-start sm:items-center gap-4">
+                <div class="w-11 h-11 rounded-2xl border-2 ${medalColor} font-display font-black text-xl flex items-center justify-center shrink-0">
+                  #${rank}
+                </div>
+                <div>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 class="font-display font-bold text-lg sm:text-xl text-pepper-choco">${item.name}</h3>
+                    ${rank === 1 ? '<span class="text-[10px] font-extrabold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-pepper-maroon text-pepper-gold">Fan Favorite</span>' : ''}
+                  </div>
+                  <p class="text-xs sm:text-sm text-pepper-choco/75 mt-0.5">${item.note}</p>
+                </div>
+              </div>
+
+              <div class="flex items-center justify-between sm:justify-end gap-4 shrink-0">
+                <div class="text-right">
+                  <span class="block font-black text-base text-pepper-maroon">${pct}%</span>
+                  <span class="block text-xs text-pepper-choco/65">${item.votes.toLocaleString()} votes</span>
+                </div>
+                <button
+                  type="button"
+                  onclick="castFlavorVote('${item.id}')"
+                  class="px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold transition cursor-pointer ${
+                    isVoted
+                      ? 'bg-pepper-gold text-pepper-choco border-2 border-pepper-maroon'
+                      : 'bg-pepper-maroon hover:bg-pepper-burgundy text-pepper-cream'
+                  }"
+                >
+                  ${isVoted ? '✓ Voted' : 'Vote'}
+                </button>
+              </div>
+            </div>
+
+            <!-- Percentage Bar -->
+            <div class="w-full h-2 bg-pepper-vanilla rounded-full overflow-hidden mt-3.5">
+              <div class="h-full bg-gradient-to-r from-pepper-maroon to-pepper-caramel rounded-full transition-all duration-500" style="width: ${pct}%"></div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    window.castFlavorVote = function(id) {
+      if (userVotedId === id) return;
+      if (userVotedId) {
+        const prev = rankingItems.find(i => i.id === userVotedId);
+        if (prev) prev.votes -= 1;
+      }
+      const target = rankingItems.find(i => i.id === id);
+      if (target) {
+        target.votes += 1;
+        userVotedId = id;
+        renderRankings();
+      }
+    };
+
+    renderRankings();
+
+    // -----------------------------------------------------------------------
+    // 6. DONATION TIER INTERACTION & MODAL
+    // -----------------------------------------------------------------------
+    let selectedDonation = { amount: '1.85', label: '1885 Fountain Pour' };
+
+    document.querySelectorAll('.tier-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        document.querySelectorAll('.tier-btn').forEach(b => {
+          b.classList.remove('bg-pepper-maroon', 'text-pepper-cream', 'border-pepper-maroon');
+          b.classList.add('bg-pepper-vanilla', 'text-pepper-choco', 'border-pepper-caramel');
+          b.querySelector('span:first-child').classList.remove('text-pepper-gold');
+          b.querySelector('span:first-child').classList.add('text-pepper-maroon');
+        });
+        btn.classList.remove('bg-pepper-vanilla', 'text-pepper-choco', 'border-pepper-caramel');
+        btn.classList.add('bg-pepper-maroon', 'text-pepper-cream', 'border-pepper-maroon');
+        btn.querySelector('span:first-child').classList.remove('text-pepper-maroon');
+        btn.querySelector('span:first-child').classList.add('text-pepper-gold');
+
+        selectedDonation = {
+          amount: btn.dataset.amount,
+          label: btn.dataset.label
+        };
+        document.getElementById('selectedDonateAmount').textContent = `$${selectedDonation.amount}`;
+      });
+    });
+
+    const donationModal = document.getElementById('donationModal');
+    document.getElementById('donateNowBtn').addEventListener('click', () => {
+      document.getElementById('donationModalMessage').textContent =
+        `Your symbolic $${selectedDonation.amount} (${selectedDonation.label}) contribution has been poured into the Soda Fountain Preservation Ledger!`;
+      document.getElementById('donationBadgeTitle').textContent =
+        selectedDonation.amount === '10.24'
+          ? 'Grand Chancellor of the 10-2-4 Clock'
+          : selectedDonation.amount === '2.30'
+          ? 'Keeper of the 23 Secret Flavors'
+          : 'Master Soda Jerk of 1885';
+      donationModal.classList.remove('hidden');
+      donationModal.classList.add('flex');
+    });
+
+    document.getElementById('closeDonationModalBtn').addEventListener('click', () => {
+      donationModal.classList.add('hidden');
+      donationModal.classList.remove('flex');
+    });
+
+    // -----------------------------------------------------------------------
+    // 7. SCROLL REVEAL OBSERVER
+    // -----------------------------------------------------------------------
+    const revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('is-visible');
+        }
+      });
+    }, { threshold: 0.1 });
+
+    document.querySelectorAll('.reveal-section').forEach(sec => revealObserver.observe(sec));
+
+    // -----------------------------------------------------------------------
+    // 8. CATCH THE FALLING DR. PEPPERS ARCADE MINIGAME
+    // -----------------------------------------------------------------------
+    const minigameModal = document.getElementById('minigameModal');
+    const launchGameBtn = document.getElementById('launchGameBtn');
+    const closeGameBtn = document.getElementById('closeGameBtn');
+    const startGameLoopBtn = document.getElementById('startGameLoopBtn');
+    const gameOverlay = document.getElementById('gameOverlay');
+    const canvas = document.getElementById('gameCanvas');
+    const ctx = canvas.getContext('2d');
+
+    let gameRunning = false;
+    let animFrameId = null;
+    let score = 0;
+    let highScore = parseInt(localStorage.getItem('drPepperHighScore') || '0', 10);
+    let lives = 3;
+    let level = 1;
+    let items = [];
+    let popups = [];
+    let spawnTimer = 0;
+
+    document.getElementById('gameHighScore').textContent = highScore;
+
+    const player = {
+      x: 200,
+      y: 320,
+      width: 86,
+      height: 28,
+      speed: 8,
+      moveLeft: false,
+      moveRight: false
+    };
+
+    function resizeGameCanvas() {
+      const wrapper = document.getElementById('gameCanvasWrapper');
+      if (!wrapper) return;
+      canvas.width = wrapper.clientWidth;
+      canvas.height = wrapper.clientHeight;
+      player.y = canvas.height - 42;
+      player.x = Math.min(Math.max(player.x, player.width / 2), canvas.width - player.width / 2);
+    }
+
+    window.openMinigameModal = function() {
+      minigameModal.classList.remove('hidden');
+      minigameModal.classList.add('flex');
+      resizeGameCanvas();
+      drawStaticBackdrop();
+    };
+
+    function closeMinigameModal() {
+      gameRunning = false;
+      if (animFrameId) cancelAnimationFrame(animFrameId);
+      minigameModal.classList.add('hidden');
+      minigameModal.classList.remove('flex');
+    }
+
+    launchGameBtn.addEventListener('click', openMinigameModal);
+    closeGameBtn.addEventListener('click', closeMinigameModal);
+    window.addEventListener('resize', () => {
+      if (!minigameModal.classList.contains('hidden')) {
+        resizeGameCanvas();
+      }
+    });
+
+    function resetGame() {
+      score = 0;
+      lives = 3;
+      level = 1;
+      items = [];
+      popups = [];
+      spawnTimer = 0;
+      player.x = canvas.width / 2;
+      updateGameHUD();
+      gameOverlay.classList.add('hidden');
+      gameRunning = true;
+      lastTime = performance.now();
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    startGameLoopBtn.addEventListener('click', resetGame);
+
+    function updateGameHUD() {
+      document.getElementById('gameScore').textContent = score;
+      document.getElementById('gameLevel').textContent = level;
+      document.getElementById('gameLives').textContent = '❤️'.repeat(Math.max(0, lives)) || '💔';
+      if (score > highScore) {
+        highScore = score;
+        localStorage.setItem('drPepperHighScore', String(highScore));
+        document.getElementById('gameHighScore').textContent = highScore;
+      }
+    }
+
+    function spawnFallingItem() {
+      const roll = Math.random();
+      let type = 'classic'; // +10 pts
+      if (roll > 0.78) {
+        type = 'hazard'; // flat spill puddle (-1 life)
+      } else if (roll > 0.52) {
+        type = 'creamsoda'; // +25 pts
+      }
+
+      items.push({
+        x: Math.random() * (canvas.width - 48) + 24,
+        y: -36,
+        radius: 20,
+        type,
+        speed: (2.3 + level * 0.42) + Math.random() * 1.1,
+        angle: (Math.random() - 0.5) * 0.3
+      });
+    }
+
+    function addPopup(x, y, text, color) {
+      popups.push({ x, y, text, color, alpha: 1, vy: -1.4 });
+    }
+
+    function drawCrate() {
+      const left = player.x - player.width / 2;
+      const top = player.y;
+
+      // Vintage Wooden & Maroon Soda Crate
+      ctx.save();
+      ctx.fillStyle = '#5E0B15';
+      ctx.strokeStyle = '#C89656';
+      ctx.lineWidth = 3;
+      ctx.beginPath();
+      ctx.roundRect(left, top, player.width, player.height, 8);
+      ctx.fill();
+      ctx.stroke();
+
+      // Crate Label
+      ctx.fillStyle = '#FDF8F2';
+      ctx.font = 'bold 11px Inter, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText('1885 CRATE', player.x, top + 18);
+      ctx.restore();
+    }
+
+    function drawItem(item) {
+      ctx.save();
+      ctx.translate(item.x, item.y);
+      ctx.rotate(item.angle);
+
+      if (item.type === 'classic') {
+        // Maroon Dr. Pepper Can
+        ctx.fillStyle = '#71121F';
+        ctx.strokeStyle = '#E2B87D';
+        ctx.lineWidth = 2;
+        ctx.beginPath();
+        ctx.roundRect(-13, -20, 26, 40, 5);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#FDF8F2';
+        ctx.font = 'bold 8px Georgia, serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('Dr.P', 0, 3);
+      } else if (item.type === 'creamsoda') {
+        // Cream & Maroon Cream Soda Can (+25)
+        ctx.fillStyle = '#FDF8F2';
+        ctx.strokeStyle = '#5E0B15';
+        ctx.lineWidth = 2.5;
+        ctx.beginPath();
+        ctx.roundRect(-14, -21, 28, 42, 6);
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = '#5E0B15';
+        ctx.fillRect(-13, -6, 26, 12);
+        ctx.fillStyle = '#E2B87D';
+        ctx.font = 'bold 7px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('CREAM', 0, 2);
+      } else {
+        // Flat Spill Hazard
+        ctx.fillStyle = '#2A080C';
+        ctx.beginPath();
+        ctx.arc(0, 0, 16, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.fillStyle = '#FCA5A5';
+        ctx.font = 'bold 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText('✖', 0, 5);
+      }
+
+      ctx.restore();
+    }
+
+    function drawStaticBackdrop() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      drawCrate();
+    }
+
+    let lastTime = 0;
+    function gameLoop(timestamp) {
+      if (!gameRunning) return;
+      const dt = Math.min((timestamp - lastTime) / 16.67, 2);
+      lastTime = timestamp;
+
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+      // Move Player via Keyboard/Buttons
+      if (player.moveLeft) player.x -= player.speed * dt;
+      if (player.moveRight) player.x += player.speed * dt;
+      player.x = Math.min(Math.max(player.x, player.width / 2), canvas.width - player.width / 2);
+
+      // Spawn Logic
+      spawnTimer += dt;
+      const spawnInterval = Math.max(24, 58 - level * 4);
+      if (spawnTimer >= spawnInterval) {
+        spawnFallingItem();
+        spawnTimer = 0;
+      }
+
+      // Update & Draw Items
+      for (let i = items.length - 1; i >= 0; i--) {
+        const it = items[i];
+        it.y += it.speed * dt;
+        drawItem(it);
+
+        // Collision with Crate
+        const hitX = Math.abs(it.x - player.x) < (player.width / 2 + 12);
+        const hitY = it.y + 18 >= player.y && it.y - 18 <= player.y + player.height;
+
+        if (hitX && hitY) {
+          if (it.type === 'classic') {
+            score += 10;
+            addPopup(it.x, player.y - 10, '+10 FIZZ!', '#5E0B15');
+          } else if (it.type === 'creamsoda') {
+            score += 25;
+            addPopup(it.x, player.y - 10, '+25 CREAM!', '#9A6726');
+          } else {
+            lives -= 1;
+            addPopup(it.x, player.y - 10, 'FLAT SPILL!', '#B91C1C');
+          }
+          items.splice(i, 1);
+          level = Math.floor(score / 100) + 1;
+          updateGameHUD();
+
+          if (lives <= 0) {
+            triggerGameOver();
+            return;
+          }
+          continue;
+        }
+
+        // Missed off bottom
+        if (it.y > canvas.height + 30) {
+          items.splice(i, 1);
+        }
+      }
+
+      // Draw Crate
+      drawCrate();
+
+      // Draw Floating Score Popups
+      for (let i = popups.length - 1; i >= 0; i--) {
+        const p = popups[i];
+        p.y += p.vy * dt;
+        p.alpha -= 0.025 * dt;
+        if (p.alpha <= 0) {
+          popups.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        ctx.fillStyle = p.color;
+        ctx.font = '900 13px Inter, sans-serif';
+        ctx.textAlign = 'center';
+        ctx.fillText(p.text, p.x, p.y);
+        ctx.restore();
+      }
+
+      animFrameId = requestAnimationFrame(gameLoop);
+    }
+
+    function triggerGameOver() {
+      gameRunning = false;
+      document.getElementById('gameOverlayTitle').textContent = 'Soda Fountain Closed!';
+      document.getElementById('gameOverlayDesc').innerHTML =
+        `Final Score: <strong>${score} pts</strong> • High Score: <strong>${highScore} pts</strong>.<br/>Ready for another 10-2-4 shift?`;
+      startGameLoopBtn.textContent = 'Play Again';
+      gameOverlay.classList.remove('hidden');
+    }
+
+    // Mouse & Touch Pointer Tracking on Canvas
+    function handlePointerMove(clientX) {
+      const rect = canvas.getBoundingClientRect();
+      const relX = clientX - rect.left;
+      player.x = Math.min(Math.max(relX, player.width / 2), canvas.width - player.width / 2);
+    }
+
+    canvas.addEventListener('mousemove', (e) => {
+      if (gameRunning) handlePointerMove(e.clientX);
+    });
+
+    canvas.addEventListener('touchmove', (e) => {
+      if (gameRunning && e.touches.length > 0) {
+        e.preventDefault();
+        handlePointerMove(e.touches[0].clientX);
+      }
+    }, { passive: false });
+
+    canvas.addEventListener('touchstart', (e) => {
+      if (gameRunning && e.touches.length > 0) {
+        handlePointerMove(e.touches[0].clientX);
+      }
+    }, { passive: true });
+
+    // Keyboard Arrow Controls
+    window.addEventListener('keydown', (e) => {
+      if (!gameRunning) return;
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') player.moveLeft = true;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') player.moveRight = true;
+    });
+
+    window.addEventListener('keyup', (e) => {
+      if (e.key === 'ArrowLeft' || e.key === 'a' || e.key === 'A') player.moveLeft = false;
+      if (e.key === 'ArrowRight' || e.key === 'd' || e.key === 'D') player.moveRight = false;
+    });
+
+    // Mobile On-Screen Buttons
+    const touchLeftBtn = document.getElementById('touchLeftBtn');
+    const touchRightBtn = document.getElementById('touchRightBtn');
+    touchLeftBtn.addEventListener('touchstart', (e) => { e.preventDefault(); player.moveLeft = true; });
+    touchLeftBtn.addEventListener('touchend', () => { player.moveLeft = false; });
+    touchRightBtn.addEventListener('touchstart', (e) => { e.preventDefault(); player.moveRight = true; });
+    touchRightBtn.addEventListener('touchend', () => { player.moveRight = false; });
+  </script>
+</body>
+</html>
